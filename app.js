@@ -192,6 +192,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+
+  // Preview animated portraits only while hovered or keyboard-focused.
+  // Delegated handlers keep working after SPA page transitions.
+  function portraitCard(event) {
+    return event.target.closest?.('.roster-card, .profile-card');
+  }
+  function startPortraitAnimation(event) {
+    if (reducedMotion.matches || (event.type === 'pointerover' && event.pointerType === 'touch')) return;
+    const card = portraitCard(event);
+    if (!card || (event.relatedTarget && card.contains(event.relatedTarget))) return;
+    const image = card.querySelector('img[data-hover-gif]');
+    if (!image || image.dataset.animating === 'true') return;
+    if (!image.dataset.staticSrc) image.dataset.staticSrc = image.getAttribute('src');
+    image.dataset.animating = 'true';
+    image.src = image.dataset.hoverGif;
+  }
+  function stopPortraitAnimation(event) {
+    const card = portraitCard(event);
+    if (!card || (event.relatedTarget && card.contains(event.relatedTarget))) return;
+    if (event.type === 'pointerout' && card.contains(document.activeElement)) return;
+    if (event.type === 'focusout' && card.matches(':hover')) return;
+    const image = card.querySelector('img[data-hover-gif]');
+    if (!image || image.dataset.animating !== 'true') return;
+    image.src = image.dataset.staticSrc;
+    image.dataset.animating = 'false';
+  }
+  document.addEventListener('pointerover', startPortraitAnimation, { passive: true });
+  document.addEventListener('pointerout', stopPortraitAnimation, { passive: true });
+  document.addEventListener('focusin', startPortraitAnimation);
+  document.addEventListener('focusout', stopPortraitAnimation);
+
   // Fetch on hover/focus/touch to start loading before the actual click.
   function prefetch(event) {
     const anchor = event.target.closest?.('a[href]');
