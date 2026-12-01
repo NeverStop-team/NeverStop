@@ -1254,3 +1254,62 @@ body:has(.nvst-btf-hero) .site-header .menu-button {
   .nvst-btf-cut-plane,.nvst-btf-cut-stroke,.nvst-btf-never,.nvst-btf-stop {animation:none!important}
   .nvst-btf-action-primary,.nvst-btf-action-secondary {transition:none!important}
 }
+
+/* BREAK THE FRAME / right-edge containment correction (2026-12-01).
+   Do not cap animated word boxes at 100%: that box plus the final
+   inset clip-path could visibly truncate the last letter on some widths. */
+.nvst-btf-type {
+  container-type:inline-size;
+  padding-right:clamp(10px,1.4vw,24px);
+}
+.nvst-btf-title {
+  font-size:clamp(62px,min(12.7vw,22.4cqi),192px);
+}
+.nvst-btf-line {
+  max-width:none;
+}
+.nvst-btf-stop {
+  margin-left:min(9vw,11cqi,145px);
+}
+/* Keep the red diagonal visually complete, rather than sending its
+   right end outside the viewport with left:-18% / width:135%. */
+.nvst-btf-cut-stroke {
+  inset:0;
+  width:100%;
+  height:100%;
+  transform:none;
+  box-shadow:none;
+  clip-path:polygon(0 68%,0 70%,94% 35%,94% 33%);
+  animation:nvst-btf-stroke-contained-in .82s .32s cubic-bezier(.18,.9,.22,1) both;
+}
+@keyframes nvst-btf-stroke-contained-in {
+  from {
+    opacity:0;
+    clip-path:polygon(0 68%,0 70%,0 70%,0 68%);
+  }
+  to {
+    opacity:1;
+    clip-path:polygon(0 68%,0 70%,94% 35%,94% 33%);
+  }
+}
+@media(max-width:1040px) {
+  .nvst-btf-title {
+    font-size:clamp(62px,min(13.4vw,22.4cqi),150px);
+  }
+}
+@media(max-width:720px) {
+  .nvst-btf-title {
+    font-size:clamp(60px,min(19vw,24cqi),120px);
+  }
+  .nvst-btf-stop {
+    margin-left:min(8vw,9cqi,58px);
+  }
+}
+@media(max-width:370px) {
+  .nvst-btf-title {
+    font-size:clamp(56px,min(19vw,24cqi),78px);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nvst-btf-cut-stroke {animation:none!important}
+}
