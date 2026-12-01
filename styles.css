@@ -931,3 +931,326 @@ body, body.page-leave { opacity: 1; animation: none; }
  .hero-editorial .hero-cta .button{flex:1 1 135px;font-size:11px;padding:0 12px}
  .hero-footnote{font-size:9px;line-height:1.5;letter-spacing:.08em}
 }
+
+
+/* BREAK THE FRAME — NeverStop HOME identity system, 2026-12-01.
+   All content styles are scoped to the HOME hero. ROSTER remains independent. */
+body:has(.nvst-btf-hero) .site-header {
+  background:#111215;
+  color:#f6f6f4;
+  border-bottom:1px solid #303136;
+  backdrop-filter:none;
+}
+body:has(.nvst-btf-hero) .site-header .icon-link {
+  color:#f4f4f4;
+  background:transparent;
+  border-color:#414248;
+}
+body:has(.nvst-btf-hero) .site-header .icon-link:hover {
+  background:#e3223b;
+  border-color:#e3223b;
+}
+body:has(.nvst-btf-hero) .site-header .menu-button {
+  background:#e3233b;
+  color:#fff;
+}
+.nvst-btf-hero {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:#f6f6f3;
+  background:#111216;
+  border-bottom:1px solid #303136;
+}
+.nvst-btf-hero::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  opacity:.45;
+  background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),#ffffff08 calc(25% - 1px),#ffffff08 25%);
+}
+.nvst-btf-architecture {
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.nvst-btf-guide {
+  position:absolute;
+  inset:8% 4%;
+  border:1px solid #ffffff0c;
+  border-right:0;
+  border-bottom:0;
+}
+.nvst-btf-ghost {
+  position:absolute;
+  left:-.09em;
+  top:10%;
+  color:transparent;
+  -webkit-text-stroke:1px #ffffff20;
+  font-weight:900;
+  font-size:clamp(160px,27vw,450px);
+  line-height:.85;
+  letter-spacing:-.11em;
+  white-space:nowrap;
+  transform:translate3d(0,-6%,0);
+  user-select:none;
+}
+.nvst-btf-cut-plane {
+  position:absolute;
+  inset:-6% 0 0;
+  background:#bf152d;
+  clip-path:polygon(71% 0,87% 0,29% 100%,13% 100%);
+  opacity:.93;
+  animation:nvst-btf-plane-in 1.05s cubic-bezier(.16,1,.3,1) both;
+}
+.nvst-btf-side-mark {
+  position:absolute;
+  right:23px;
+  top:18%;
+  writing-mode:vertical-rl;
+  color:#ffffff6c;
+  font-size:10px;
+  font-weight:780;
+  letter-spacing:.18em;
+}
+.nvst-btf-content {
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+  min-height:max(700px,calc(100svh - 76px));
+  padding-top:29px;
+  padding-bottom:22px;
+}
+.nvst-btf-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  color:#d7d8dc;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.15em;
+}
+.nvst-btf-ident {display:inline-flex;align-items:center;gap:12px}
+.nvst-btf-ident i {width:24px;height:4px;background:#f42641;display:block}
+.nvst-btf-serial {color:#a5a8b1}
+.nvst-btf-center {
+  position:relative;
+  display:grid;
+  grid-template-columns:34px minmax(0,1fr);
+  min-height:385px;
+  align-items:center;
+  gap:clamp(16px,4vw,65px);
+  padding:62px 0 49px;
+}
+.nvst-btf-side-rail {
+  align-self:stretch;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  min-height:300px;
+  padding:18px 0;
+}
+.nvst-btf-side-rail>span:first-child {
+  color:#8c8f98;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.15em;
+  white-space:nowrap;
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+}
+.nvst-btf-rail-line {display:block;width:1px;flex:1;max-height:160px;background:#626570;margin:24px 0 0}
+.nvst-btf-type {
+  position:relative;
+  width:100%;
+  max-width:1175px;
+  min-width:0;
+  padding-bottom:9px;
+}
+.nvst-btf-overline {
+  display:block;
+  padding:0 0 27px clamp(8px,1.2vw,18px);
+  color:#d3d3d5;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.22em;
+}
+.nvst-btf-overline span {color:#fa3b51;margin-left:8px}
+.nvst-btf-title {
+  position:relative;
+  margin:0;
+  width:100%;
+  color:#f8f8f6;
+  font-size:clamp(84px,12.7vw,192px);
+  line-height:.81;
+  font-weight:900;
+  letter-spacing:-.098em;
+  font-family:Arial,"Helvetica Neue",sans-serif;
+  font-stretch:condensed;
+  text-transform:uppercase;
+  text-wrap:nowrap;
+  filter:drop-shadow(0 0 1px #000);
+}
+.nvst-btf-line {
+  position:relative;
+  display:block;
+  width:max-content;
+  max-width:100%;
+  transform-origin:left center;
+}
+.nvst-btf-never {animation:nvst-btf-type-in .83s .08s cubic-bezier(.16,1,.3,1) both}
+.nvst-btf-stop {
+  margin-left:clamp(20px,9vw,145px);
+  margin-top:.09em;
+  animation:nvst-btf-type-in .9s .18s cubic-bezier(.16,1,.3,1) both;
+}
+.nvst-btf-period {color:#f32640}
+.nvst-btf-index {
+  position:absolute;
+  right:1.5%;
+  bottom:0;
+  display:flex;
+  align-items:flex-end;
+  gap:5px;
+  color:#ffffff75;
+  border-left:1px solid #ffffff55;
+  padding-left:14px;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:.1em;
+}
+.nvst-btf-index span:first-child {font-size:35px;line-height:.9;color:#ffffffa8}
+.nvst-btf-index span:nth-child(2) {color:#fb2441;font-size:35px;line-height:.9}
+.nvst-btf-index span:last-child {font-size:9px;margin-bottom:3px}
+.nvst-btf-cut-stroke {
+  position:absolute;
+  z-index:3;
+  top:52%;
+  left:-18%;
+  width:135%;
+  height:clamp(7px,.95vw,14px);
+  pointer-events:none;
+  background:#f22b43;
+  transform:rotate(-16deg);
+  transform-origin:50% 50%;
+  box-shadow:0 2px 0 #111216;
+  animation:nvst-btf-stroke-in .82s .32s cubic-bezier(.18,.9,.22,1) both;
+}
+.nvst-btf-bottom {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:32px;
+  border-top:1px solid #ffffff48;
+  padding:27px 0 31px;
+}
+.nvst-btf-lead {
+  margin:0 0 8px;
+  font-size:clamp(19px,2.2vw,27px);
+  line-height:1.45;
+  font-weight:820;
+  letter-spacing:-.05em;
+}
+.nvst-btf-description {
+  margin:0;
+  color:#bfc1c7;
+  font-size:13px;
+  font-weight:450;
+  line-height:1.8;
+}
+.nvst-btf-actions {display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.nvst-btf-action-primary,.nvst-btf-action-secondary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  min-height:51px;
+  padding:0 20px;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:.12em;
+  transition:background .2s,color .2s,border-color .2s,transform .25s;
+}
+.nvst-btf-action-primary {background:#f3f3f0;color:#191a1c;border:1px solid #f3f3f0;min-width:205px}
+.nvst-btf-action-secondary {background:transparent;color:#f0f0ef;border:1px solid #7b7c82;min-width:158px}
+.nvst-btf-action-primary:hover {background:#f32340;color:#fff;border-color:#f32340;transform:translateY(-2px)}
+.nvst-btf-action-secondary:hover {background:#fff;color:#111216;border-color:#fff;transform:translateY(-2px)}
+.nvst-btf-actions a span:last-child {font-size:20px;line-height:1}
+.nvst-btf-base {
+  display:flex;
+  align-items:center;
+  gap:24px;
+  min-width:0;
+  color:#9b9da6;
+  font-size:9px;
+  font-weight:750;
+  letter-spacing:.15em;
+}
+.nvst-btf-base-rule {height:1px;flex:1;min-width:10px;background:#ffffff39}
+.nvst-btf-base>span:last-child {white-space:nowrap}
+.nvst-btf-base>span:last-child span {color:#f83e53;margin-left:8px}
+#page-content:has(.nvst-btf-hero) .news-strip {border-top:3px solid #f02440}
+@keyframes nvst-btf-type-in {
+  from {opacity:0;transform:translate3d(-34px,18px,0);clip-path:inset(0 100% 0 0)}
+  to {opacity:1;transform:translate3d(0,0,0);clip-path:inset(0 0 0 0)}
+}
+@keyframes nvst-btf-plane-in {
+  from {opacity:0;transform:translate3d(100px,-50px,0)}
+  to {opacity:.93;transform:translate3d(0,0,0)}
+}
+@keyframes nvst-btf-stroke-in {
+  from {opacity:0;clip-path:inset(0 100% 0 0);transform:translate3d(25px,-16px,0) rotate(-16deg)}
+  to {opacity:1;clip-path:inset(0 0 0 0);transform:translate3d(0,0,0) rotate(-16deg)}
+}
+@media(max-width:1040px) {
+  body:has(.nvst-btf-hero) .site-header .primary-nav {background:#fff;color:#17181c}
+  body:has(.nvst-btf-hero) .site-header .primary-nav a {color:#17181c}
+  body:has(.nvst-btf-hero) .site-header .primary-nav a.active {color:#e3223b}
+  .nvst-btf-content {min-height:740px}
+  .nvst-btf-center {padding:55px 0 44px}
+  .nvst-btf-title {font-size:clamp(88px,13.4vw,150px)}
+  .nvst-btf-index {right:0}
+  .nvst-btf-bottom {gap:24px}
+  .nvst-btf-actions {flex-direction:column;align-items:stretch}
+  .nvst-btf-action-primary,.nvst-btf-action-secondary {min-width:175px}
+}
+@media(max-width:720px) {
+  .nvst-btf-content {min-height:max(670px,calc(100svh - 68px));padding-top:22px;padding-bottom:22px}
+  .nvst-btf-heading {align-items:flex-start;font-size:9px;gap:12px}
+  .nvst-btf-serial {text-align:right;font-size:8px;letter-spacing:.07em;max-width:150px}
+  .nvst-btf-ident {gap:7px;white-space:nowrap}
+  .nvst-btf-ident i {width:13px;height:3px}
+  .nvst-btf-center {display:block;min-height:330px;padding:59px 0 35px}
+  .nvst-btf-side-rail,.nvst-btf-index {display:none}
+  .nvst-btf-overline {font-size:9px;padding:0 0 20px 3px}
+  .nvst-btf-title {font-size:clamp(73px,17.6vw,120px);letter-spacing:-.1em;line-height:.85}
+  .nvst-btf-stop {margin-left:clamp(12px,8vw,58px);margin-top:.12em}
+  .nvst-btf-cut-plane {clip-path:polygon(88% 0,100% 0,23% 100%,9% 100%)}
+  .nvst-btf-cut-stroke {top:43%;height:6px;left:-28%;width:155%;transform:rotate(-17deg)}
+  .nvst-btf-side-mark {right:10px;top:21%;font-size:7px}
+  .nvst-btf-ghost {top:25%;font-size:38vw}
+  .nvst-btf-bottom {grid-template-columns:1fr;gap:22px;padding:24px 0 26px}
+  .nvst-btf-description {font-size:12px}
+  .nvst-btf-actions {flex-direction:row;justify-content:stretch}
+  .nvst-btf-action-primary {flex:1;min-width:0;gap:10px;padding:0 12px}
+  .nvst-btf-action-secondary {flex:1;min-width:0;gap:10px;padding:0 12px}
+  .nvst-btf-action-primary,.nvst-btf-action-secondary {min-height:49px;font-size:10px;letter-spacing:.04em}
+  .nvst-btf-base {gap:10px;font-size:8px;letter-spacing:.02em}
+}
+@media(max-width:370px) {
+  .nvst-btf-title {font-size:clamp(67px,18vw,78px)}
+  .nvst-btf-overline {letter-spacing:.08em}
+  .nvst-btf-serial {max-width:112px}
+  .nvst-btf-action-primary,.nvst-btf-action-secondary {font-size:9px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .nvst-btf-cut-plane,.nvst-btf-cut-stroke,.nvst-btf-never,.nvst-btf-stop {animation:none!important}
+  .nvst-btf-action-primary,.nvst-btf-action-secondary {transition:none!important}
+}
