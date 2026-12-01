@@ -5,7 +5,7 @@ A responsive, static website for the NeverStop competitive esports team.
 ## Design
 - High-contrast editorial design: monochrome foundations and NeverStop red accents
 - Cinematic dark home hero with original team logo (no external imagery)
-- Responsive roster, news, recruit, partner and member pages
+- Responsive members, news, recruit, partner and member pages
 - Accessible keyboard focus, skip link and Escape-close mobile navigation
 - Lightweight scroll reveal and page transitions with reduced-motion support
 - Plain HTML, CSS and JavaScript; no framework, dependencies or build step
@@ -37,7 +37,7 @@ The original `logo.png` is retained as a backup. The site's header, hero and foo
 - Keeps SPA-style navigation, prefetching, browser history and reduced-motion accessibility.
 
 ## Natural homepage direction (November 27, 2026)
-The homepage uses a restrained light editorial hero with Japanese team messaging and direct links to the real Apex Legends roster. Reviewed ZETA DIVISION, REJECT, Fnatic and Team Liquid official sites for content hierarchy. No new generated images or fake achievements; existing JS navigation and content are unchanged.
+The homepage uses a restrained light editorial hero with Japanese team messaging and direct links to the real Apex Legends members. Reviewed ZETA DIVISION, REJECT, Fnatic and Team Liquid official sites for content hierarchy. No new generated images or fake achievements; existing JS navigation and content are unchanged.
 
 ## Open community + competitive screening (Nov 27, 2026)
 - Discord community: open participation, no competitive selection required.
